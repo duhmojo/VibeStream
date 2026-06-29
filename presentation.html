@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeStream: A 2 Year Vibe Coding Journey</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --panel-bg: #1e293b;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --success-color: #4ade80;
+            --danger-color: #f87171;
+            --secondary-color: #94a3b8;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide-container {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            height: 85%;
+            perspective: 1200px;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--panel-bg);
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+            padding: 3rem 4rem;
+            box-sizing: border-box;
+            opacity: 0;
+            transform: translateX(100px) scale(0.9);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            pointer-events: none;
+            visibility: hidden;
+            overflow-y: auto; /* Allows scrolling on content-heavy slides */
+        }
+
+        /* Hide scrollbar for cleaner look but keep functionality */
+        .slide::-webkit-scrollbar { width: 8px; }
+        .slide::-webkit-scrollbar-track { background: transparent; }
+        .slide::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            pointer-events: auto;
+            visibility: visible;
+        }
+
+        .slide.previous {
+            transform: translateX(-100px) scale(0.9);
+        }
+
+        /* Typography & Formatting */
+        h1 {
+            color: var(--accent-color);
+            font-size: 3.5rem;
+            margin-top: auto;
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        /* Better List Styling */
+        ul {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: var(--secondary-color);
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        /* Nested lists for deeper indents */
+        ul ul {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-left: 2px solid #475569;
+            padding-left: 1.5rem;
+            list-style-type: circle;
+        }
+
+        ul ul li {
+            margin-bottom: 0.4rem;
+        }
+
+        .highlight { color: var(--text-color); font-weight: 600; }
+        .accent { color: var(--accent-color); font-weight: bold; }
+        .good { color: var(--success-color); font-weight: bold; }
+        .bad { color: var(--danger-color); font-weight: bold; }
+
+        .quote-box {
+            background-color: rgba(56, 189, 248, 0.1);
+            border-left: 4px solid var(--accent-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            font-size: 1.4rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Footer Controls */
+        .controls {
+            position: absolute;
+            bottom: 2%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 5%;
+            box-sizing: border-box;
+            color: #64748b;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        
+        <div class="slide active">
+            <div style="margin: auto 0;">
+                <h1>VibeStream: A 2 year vibe coding journey…</h1>
+                <p class="subtitle highlight">Chris McKenzie</p>
+                <p>2026-03-12</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>What’s vibe coding!?!?</h2>
+            <p class="highlight">Getting the AI to do all the coding for you! What could go wrong?</p>
+            <p>Approaches to AI code generation and vibe coding:</p>
+            <ul>
+                <li><span class="accent">Web Chat:</span> Most conversational, cut & paste, flat/single file source
+                    <ul>
+                        <li><span class="good">Pros:</span> Web Chats can reason, explore ideas, offer validation, kiss your ass, gaslight you into thinking you’re a god</li>
+                        <li><span class="bad">Cons:</span> Lose the plot, need to hold project in memory, repeat mistakes</li>
+                    </ul>
+                </li>
+                <li><span class="accent">AI Agents:</span> Most direct, IDE & CLI tools, multi-file, devops
+                    <ul>
+                        <li><span class="good">Pros:</span> Do things directly, can create/edit files, run builds/tests, isn’t interested in your problems</li>
+                        <li><span class="bad">Cons:</span> Planning modes either not focused enough, or too quick to summarize</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>First, what is an LLM?</h2>
+            <p>LLM (Large Language Model) - A massive, multi-dimensional graph</p>
+            <ul>
+                <li><span class="highlight">Nodes (tokens):</span> words, syllables, or concepts</li>
+                <li><span class="highlight">Edges:</span> Connections between nodes represent the meaning, measured by "weights”</li>
+            </ul>
+            <p class="highlight">How to think about this:</p>
+            <ul>
+                <li>Nodes/Token = facts and vocabulary</li>
+                <li>Edges/Weights = knowledge and intelligence</li>
+            </ul>
+            <p class="highlight">And so… what makes a good LLM?</p>
+            <ul>
+                <li>More tokens, more facts, more information</li>
+                <li>Better the weights, the smarter the facts can be used</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>Hype, inertia and momentum… a timeline…</h2>
+            <ul>
+                <li><span class="accent">2023:</span> GPT-4 was the king. Great for prototyping possibly working functions, dysfunctional chatbot relationships and hallucinations…</li>
+                <li><span class="accent">2024:</span> GPT-4o gets sloppy, Agents hyped but stink. Ok for prototyping in a circle. Rise of local AI models and DeepSeek-R1 hits the scene!</li>
+                <li><span class="accent">2025:</span> GPT-4.5/5 falls behind, who is this for?! Google Gemini 3 blows everyone away. Claude Opus 4.5 kills it and makes CLI Agents useful</li>
+                <li><span class="accent">2026:</span> AI projected in 2026 to reason at an equivalent IQ of 150… genius!(?)</li>
+            </ul>
+            <p class="highlight" style="margin-top: 2rem; text-align: center;">What’s your AI reasoning test? Why 2 years? …training your replacement</p>
+        </div>
+
+        <div class="slide">
+            <h2>The Coding Challenge</h2>
+            <div class="quote-box">
+                “Help me generate a nodejs app that hosts a web page which displays an index of mkv files in a directory. When the user clicks the file link, it plays in the browser, streaming from the server.”<br><br>
+                <span style="font-size: 1rem; color: #94a3b8;">- Chris McKenzie (Cord3)</span>
+            </div>
+            <ul>
+                <li>For 2 years I tested many an LLM (local, SaaS, open, closed) with this same coding challenge…</li>
+                <li><span class="highlight">Goal:</span> 100% AI generated code, with my guidance and testing.</li>
+                <li>All initial code, features, refactoring, fixes, and polish totally vibe coded.</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>Inherit logic/reasoning traps in coding challenge:</h2>
+            <ul>
+                <li>HTML5 browser video player:
+                    <ul>
+                        <li>Cannot playback MKV</li>
+                        <li>Does not have subtitle or audio stream selection support</li>
+                    </ul>
+                </li>
+                <li>So transcoding of the MKV to MP4 will be required</li>
+                <li>Existing ffmpeg nodejs modules are deprecated and do not work and ultimately not needed</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>How did Gemini 3.1 Pro do in 2026?</h2>
+            <p><span class="good">Success! …with HEAVY direction</span></p>
+            <ul>
+                <li>Within 3 chats:
+                    <ul>
+                        <li>Identified MKV video “container trap” <span class="good">(good)</span></li>
+                        <li>Recommended deprecated ffmpeg nodejs module <span class="bad">(bad)</span></li>
+                        <li>Knowledgeable course correction needed at this point</li>
+                        <li>Generated prototype with file navigation and mkv streaming player <span class="good">(awesome)</span></li>
+                    </ul>
+                </li>
+                <li>5 ½ more hours of features, refinements and polish:
+                    <ul>
+                        <li>Integration of video.js player for multiple audio and subtitle tracks!</li>
+                        <li>Custom web UI media center with library scraping working!</li>
+                        <li>Iteration and refactoring code is now good enough to iterate a project if you’re layered and smart!</li>
+                        <li>Generated app name and logo! (even if uninspired…)</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>Critical eye (Gemini 3.1 Pro):</h2>
+            <ul>
+                <li>Vibe coding success is like baking a cake. No two cakes alike (repeatable?)</li>
+                <li>Understanding of output is disassociated and must be flat and obvious (UX)</li>
+                <li>Suggested patterns/ideas of a junior/intermediate designer (knowledgeable?)</li>
+                <li>You have to be brutally direct and tell what to focus on (efficiency of reason?)</li>
+                <li>Meandering “ideas” and “suggestions” that waste context and time (persona?)
+                    <ul>
+                        <li>“Pro tip: do this thing that I should have already done but I wanted to push engagement”</li>
+                    </ul>
+                </li>
+                <li>WebChat has no “undo”, you’re stuck correcting or compounding mistakes</li>
+            </ul>
+            <h3>Scrambled brains…</h3>
+            <ul>
+                <li>Loses the plot (context/memory/focus)</li>
+                <li>Need to reset chat/context, pasted code, continued with fixes and features (reset/clear head)</li>
+                <li>Iterations to fix a problem are in context and can creep back in… (mistake brain fog)</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>What about Claude Opus 4.6?</h2>
+            <p>Three misfires to minimal working prototype…</p>
+            <ul>
+                <li>No navigation file browser that won’t play mkv files. Suggested I re-encode them all? <span class="bad">(complete failure in assumptions)</span></li>
+                <li>Fixed file navigation, tries to transcode entire file on disk instead of streaming? <span class="bad">100% CPU!</span> (This is a new and bad approach to the problem).</li>
+                <li>Finally corrects transcoding stream to HTML5 video player <span class="good">(success)!</span></li>
+            </ul>
+            <p class="highlight" style="margin-top: 1.5rem;">Similar to Gemini 3.1 Pro, different assumptions, different headaches, lots of hand holding and expert knowledge required… yet still works…</p>
+        </div>
+
+        <div class="slide">
+            <h2>What about combining LLMs?</h2>
+            <p class="highlight">Yes you can combine LLMs on a project</p>
+            <ul>
+                <li><span class="accent">Gemini</span> for planning, debating design, and summarizing tasks</li>
+                <li><span class="accent">Claude CLI</span> for implementation of skeleton app and features</li>
+                <li><span class="accent">Back to Gemini</span> for documentation and a 2nd security and efficiency inspection, etc…</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>SaaS AI Only Way to Replacing You?</h2>
+            <p><span class="highlight">Reality Check:</span> Are we stuck with SaaS AI platforms destined to raise the price and lower the quality over time?</p>
+            <p><span class="highlight">Is SaaS the Only Way? No.</span> Local LLM Inference allows you to run everything locally, or blend it with cloud platforms.</p>
+            <h3>The local tooling:</h3>
+            <ul>
+                <li><span class="accent">Chatbots:</span> AIStudio, Ollama.</li>
+                <li><span class="accent">CLI Agents:</span> OpenAgent.</li>
+                <li><span class="accent">Autonomous Agents:</span> OpenClaw, Nvidia Agent Platform (mostly recent vaporware).</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>What does it take to run local AI in 2026?</h2>
+            <ul>
+                <li><span class="highlight">Nvidia RTX 5070ti 16GB ($1,000 + a PC)</span>
+                    <ul>
+                        <li>GPT-OSS 20B or DeepSeek-Coder-V2-Lite (16B)</li>
+                        <li>16B - 20B parameters at Q5_K_M (High quality)</li>
+                        <li>Tokens/sec: ~45–60 t/s. (Faster than you can skim, could be used for coding auto-complete)</li>
+                    </ul>
+                </li>
+                <li><span class="highlight">Mac Studio M3 Ultra 128GB ($6,000)</span> <- Small team solution
+                    <ul>
+                        <li>Llama 4 Scout (109B MoE) or Qwen 3 72B-Instruct</li>
+                        <li>Size/Quantization: 70B - 110B parameters at Q4_K_M (The "Sweet Spot")</li>
+                        <li>Tokens/sec: ~18–25 t/s. (Solid reading speed but 10x smarter)</li>
+                    </ul>
+                </li>
+                <li><span class="highlight">AMD Strix Halo 128GB ($4,000)</span>
+                    <ul>
+                        <li>DeepSeek-R1 (Full 671B MoE) or Llama 3.1 405B</li>
+                        <li>Size/Quantization: 400B+ parameters at IQ2_M or Q3_K_S</li>
+                        <li>Tokens/sec: ~3–6 t/s. (Slow; feels like a human typing. Only way to run the world's smartest models without a $15,000 server)</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>10 Lessons Learned in Vibe Coding (1-4)</h2>
+            <ul>
+                <li><span class="highlight">1. AI Defaults to "Lazy Architecture"</span>
+                    <ul>
+                        <li><span class="bad">The Trap:</span> Left unconstrained, an LLM reaches for bloated wrappers instead of structurally sound solutions.</li>
+                        <li><span class="good">The Lesson:</span> Explicitly ban black-box abstractions upfront and force native implementations.</li>
+                    </ul>
+                </li>
+                <li><span class="highlight">2. Native Code over Module/Dependency Bloat</span>
+                    <ul>
+                        <li><span class="good">The Lesson:</span> If pushed, they write brilliant zero-dependency code (e.g. custom Node crypto instead of passport.js).</li>
+                    </ul>
+                </li>
+                <li><span class="highlight">3. Subtlety is Wasted; Bluntness is a Constraint</span>
+                    <ul>
+                        <li><span class="bad">The Trap:</span> Polite suggestions are treated as optional. Over-engineering a prompt stifles better ideas.</li>
+                        <li><span class="good">The Lesson:</span> Aggressive, explicit corrections are required. Treat the AI like an unreliable junior dev.</li>
+                    </ul>
+                </li>
+                <li><span class="highlight">4. The Human is the Architect; The AI is a Typist</span>
+                    <ul>
+                        <li><span class="good">The Lesson:</span> You dictate the exact APIs, constraints, and data flow. The AI's only job is to type syntax at scale.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>10 Lessons Learned in Vibe Coding (5-7)</h2>
+            <ul>
+                <li><span class="highlight">5. Long Context Windows are a Liability</span>
+                    <ul>
+                        <li><span class="bad">The Trap:</span> Iterating too long pollutes attention mechanisms (hallucinating variables, dropping features).</li>
+                        <li><span class="good">The Lesson:</span> Chat windows are disposable scratchpads. Extract "Ground Truth" code and start fresh to wipe state.</li>
+                    </ul>
+                </li>
+                <li><span class="highlight">6. Architecture by Evolution (Layering is Key)</span>
+                    <ul>
+                        <li><span class="good">The Lesson:</span> Vibe coding works best starting with a single functional core (a raw FFmpeg pipe) and relentlessly layering complexity.</li>
+                        <li>Zero-shot prompting complex systems results in a hallucinated broken mess.</li>
+                    </ul>
+                </li>
+                <li><span class="highlight">7. Human Friction Drives UX</span>
+                    <ul>
+                        <li><span class="good">The Lesson:</span> An LLM can build a UI, but cannot "feel" friction (like clunky keyboard nav or annoying double-clicks). The human is the UX director.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>10 Lessons Learned in Vibe Coding (8-10)</h2>
+            <ul>
+                <li><span class="highlight">8. The "Blind Spot" Bugs</span>
+                    <ul>
+                        <li><span class="good">The Lesson:</span> LLMs write logical code, but lack environmental awareness (like browser redirects or ghost favicon requests). You must point out quirks.</li>
+                    </ul>
+                </li>
+                <li><span class="highlight">9. Design for Fallbacks</span>
+                    <ul>
+                        <li><span class="good">The Lesson:</span> Force the LLM to build arrays/cascades of options rather than a single hardcoded path (e.g. API fallback systems).</li>
+                    </ul>
+                </li>
+                <li><span class="highlight">10. Log-Driven Prompting (Defeating Silent Failures)</span>
+                    <ul>
+                        <li><span class="bad">The Trap:</span> You can't prompt a fix if you don't know what's broken in complex backend logic.</li>
+                        <li><span class="good">The Lesson:</span> Stop and explicitly instruct the LLM to build aggressive backend logging first.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <span>◀ Left Arrow / Click Left</span>
+        <span id="progressIndicator">1 / 15</span>
+        <span>Right Arrow / Space / Click Right ▶</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const progressIndicator = document.getElementById('progressIndicator');
+            let currentSlide = 0;
+
+            function updateSlides() {
+                slides.forEach((slide, index) => {
+                    slide.classList.remove('active', 'previous');
+                    // Reset scroll position when leaving a slide
+                    if (index !== currentSlide) slide.scrollTop = 0;
+                    
+                    if (index === currentSlide) {
+                        slide.classList.add('active');
+                    } else if (index < currentSlide) {
+                        slide.classList.add('previous');
+                    }
+                });
+                progressIndicator.textContent = `${currentSlide + 1} / ${slides.length}`;
+            }
+
+            function nextSlide() {
+                if (currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    updateSlides();
+                }
+            }
+
+            function prevSlide() {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlides();
+                }
+            }
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                    nextSlide();
+                } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                    prevSlide();
+                }
+            });
+
+            // Click navigation
+            document.addEventListener('click', (e) => {
+                // Ignore clicks if the user is highlighting text
+                if (window.getSelection().toString().length > 0) return;
+                
+                if (e.clientX > window.innerWidth / 2) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+            });
+
+            // Initialize
+            updateSlides();
+        });
+    </script>
+</body>
+</html>

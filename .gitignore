@@ -1,0 +1,12 @@
+.claude
+CLAUDE.md
+node_modules/
+videos/
+.appdata/
+.DS_Store
+
+## Xcode
+build/
+DerivedData/
+*.xcuserdata
+xcuserdata/

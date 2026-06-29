@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 380px; min-height: 200px; background: #0f172a; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+  .header { padding: 12px 16px; background: #1e293b; border-bottom: 1px solid #334155; display: flex; align-items: center; gap: 10px; }
+  .header svg { width: 24px; height: 24px; }
+  .header h1 { font-size: 15px; font-weight: 600; flex: 1; }
+  .header .settings-btn { background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 16px; padding: 4px; }
+  .header .settings-btn:hover { color: #e2e8f0; }
+  .status { padding: 8px 16px; font-size: 11px; color: #94a3b8; border-bottom: 1px solid #1e293b; display: flex; justify-content: space-between; align-items: center; }
+  .status .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .dot-ok { background: #10b981; }
+  .dot-err { background: #ef4444; }
+  .content { padding: 12px 16px; }
+
+  /* Setup view */
+  .setup { padding: 20px 16px; text-align: center; }
+  .setup input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font-size: 13px; margin-bottom: 8px; }
+  .setup input.pin { font-size: 20px; text-align: center; letter-spacing: 6px; width: 140px; display: inline-block; }
+  .setup .code-display { font-size: 22px; letter-spacing: 6px; font-weight: bold; color: #10b981; background: #1e293b; padding: 10px; border-radius: 6px; margin: 10px 0; }
+  .setup label { display: block; text-align: left; color: #94a3b8; font-size: 11px; margin-bottom: 4px; margin-top: 8px; }
+
+  .btn { width: 100%; padding: 10px; border-radius: 6px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+  .btn-primary { background: #3b82f6; color: white; }
+  .btn-primary:hover { background: #2563eb; }
+  .btn-primary:disabled { background: #334155; color: #64748b; cursor: not-allowed; }
+  .btn-sm { padding: 6px 12px; font-size: 12px; width: auto; margin: 0; }
+  .btn-danger { background: #ef4444; color: white; }
+  .btn-ghost { background: transparent; border: 1px solid #334155; color: #94a3b8; }
+  .btn-ghost:hover { border-color: #94a3b8; color: #e2e8f0; }
+
+  .error { color: #ef4444; font-size: 12px; margin-top: 6px; }
+
+  /* Video list */
+  .video-list { max-height: 250px; overflow-y: auto; }
+  .video-item { padding: 8px; border: 1px solid #334155; border-radius: 6px; margin-bottom: 6px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  .video-item:hover { border-color: #3b82f6; background: rgba(59,130,246,0.05); }
+  .video-item.selected { border-color: #3b82f6; background: rgba(59,130,246,0.1); }
+  .video-item .vi-check { width: 16px; height: 16px; border: 2px solid #334155; border-radius: 3px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .video-item.selected .vi-check { border-color: #3b82f6; background: #3b82f6; }
+  .video-item .vi-info { flex: 1; min-width: 0; }
+  .video-item .vi-title { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .video-item .vi-source { font-size: 10px; color: #64748b; }
+  .empty { text-align: center; padding: 30px 16px; color: #64748b; }
+
+  /* Folder picker */
+  .folder-section { margin-top: 10px; padding-top: 10px; border-top: 1px solid #1e293b; }
+  .folder-section label { font-size: 11px; color: #94a3b8; margin-bottom: 4px; display: block; }
+  .folder-path { display: flex; gap: 4px; align-items: center; }
+  .folder-path select { flex: 1; padding: 6px; border-radius: 4px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font-size: 12px; }
+  .folder-crumb { font-size: 12px; color: #3b82f6; cursor: pointer; }
+  .folder-crumb:hover { text-decoration: underline; }
+  .folder-current { font-size: 12px; color: #94a3b8; padding: 4px 0; display: flex; align-items: center; gap: 4px; }
+  .folder-current .path { color: #e2e8f0; }
+
+  /* Downloads */
+  .dl-item { padding: 8px; border: 1px solid #334155; border-radius: 6px; margin-bottom: 6px; }
+  .dl-name { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+  .dl-bar { height: 4px; background: #334155; border-radius: 2px; overflow: hidden; }
+  .dl-bar-fill { height: 100%; background: #3b82f6; transition: width 0.3s; }
+  .dl-detail { font-size: 10px; color: #64748b; margin-top: 3px; display: flex; justify-content: space-between; }
+
+  /* Tabs */
+  .tabs { display: flex; border-bottom: 1px solid #334155; }
+  .tab { flex: 1; padding: 8px; text-align: center; font-size: 12px; color: #64748b; cursor: pointer; border-bottom: 2px solid transparent; }
+  .tab:hover { color: #e2e8f0; }
+  .tab.active { color: #3b82f6; border-bottom-color: #3b82f6; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <svg viewBox="0 0 512 512" fill="none"><circle cx="256" cy="256" r="240" stroke="#3b82f6" stroke-width="32"/><polygon points="200,160 360,256 200,352" fill="#3b82f6"/></svg>
+  <h1>VibeStream</h1>
+  <button class="settings-btn" id="settings-toggle" title="Settings">&#9881;</button>
+</div>
+
+<!-- Setup View (not connected) -->
+<div id="view-setup" class="setup" style="display:none;">
+  <p style="color:#94a3b8; margin-bottom:12px;">Connect to your VibeStream server</p>
+  <label>Server URL</label>
+  <input type="text" id="setup-url" placeholder="http://192.168.1.100:3000">
+  <p style="font-size:11px; color:#64748b; margin:8px 0;">Open your VibeStream server log to see the PIN</p>
+  <label>Device Code</label>
+  <div id="setup-code" class="code-display" style="display:none;"></div>
+  <label style="display:none;" id="setup-pin-label">Enter PIN from server console</label>
+  <input type="text" id="setup-pin" class="pin" maxlength="4" placeholder="PIN" style="display:none;">
+  <button class="btn btn-primary" id="setup-connect">Connect</button>
+  <div class="error" id="setup-error" style="display:none;"></div>
+</div>
+
+<!-- Connected View -->
+<div id="view-main" style="display:none;">
+  <div class="status" id="status-bar">
+    <span><span class="dot dot-ok"></span>Connected</span>
+    <span id="server-url-display"></span>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="videos">Videos</div>
+    <div class="tab" data-tab="downloads">Downloads</div>
+  </div>
+
+  <!-- Videos Tab -->
+  <div class="tab-content active" id="tab-videos">
+    <div class="content">
+      <div class="video-list" id="video-list"></div>
+      <div class="folder-section" id="folder-section" style="display:none;">
+        <label>Download to:</label>
+        <div class="folder-current">
+          <span id="folder-back" class="folder-crumb" style="display:none;">&larr;</span>
+          <span class="path" id="folder-display">/</span>
+        </div>
+        <div class="folder-path">
+          <select id="folder-select"><option value="">Loading...</option></select>
+          <button class="btn btn-sm btn-ghost" id="folder-open">Open</button>
+        </div>
+        <button class="btn btn-primary" id="download-btn" style="margin-top:8px;" disabled>Download Selected</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Downloads Tab -->
+  <div class="tab-content" id="tab-downloads">
+    <div class="content">
+      <div id="downloads-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Settings View -->
+<div id="view-settings" style="display:none;">
+  <div class="content" style="padding-top:16px;">
+    <label style="color:#94a3b8; font-size:11px; display:block; margin-bottom:4px;">Server URL</label>
+    <input type="text" id="settings-url" style="width:100%; padding:8px; border-radius:4px; border:1px solid #334155; background:#1e293b; color:#e2e8f0; font-size:12px; margin-bottom:12px;">
+    <button class="btn btn-ghost" id="settings-save" style="margin-bottom:8px;">Save</button>
+    <button class="btn btn-danger" id="settings-disconnect">Disconnect</button>
+    <button class="btn btn-ghost" id="settings-back" style="margin-top:8px;">Back</button>
+  </div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

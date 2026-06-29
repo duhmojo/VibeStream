@@ -1,0 +1,47 @@
+services:
+  vibestream:
+    build: .
+    # Prefer a prebuilt image instead of building? Comment out "build: ." above
+    # and uncomment the line below, pointing it at your image:
+    # image: ghcr.io/OWNER/vibestream:latest
+    container_name: vibestream
+    restart: unless-stopped
+    stop_grace_period: 10s
+    ports:
+      - "3000:3000"     # HTTP
+      - "8443:443"      # HTTPS (self-signed cert is auto-generated on first run)
+    environment:
+      - PORT=3000
+      - HTTPS_PORT=443
+      - VIDEO_DIR=/data/videos
+      - DATA_DIR=/data/appdata
+
+      # --- GPU acceleration (optional) ---
+      # Leave unset for software encoding (works everywhere). To enable a GPU,
+      # uncomment ONE line below AND the matching "GPU passthrough" block further down.
+      # - HWACCEL=vaapi   # Intel iGPU / AMD GPU (VA-API)
+      # - HWACCEL=qsv     # Intel QuickSync
+      # - HWACCEL=nvenc   # NVIDIA GPU
+    volumes:
+      # Your media library — change the left side to wherever your videos live.
+      - ./videos:/data/videos
+      # Persistent app data (settings, device tokens, metadata cache, TLS certs).
+      - ./appdata:/data/appdata
+
+    # --- GPU passthrough (optional) — uncomment the block for your hardware ---
+
+    # Intel iGPU / AMD (VA-API) or Intel QuickSync (QSV):
+    # devices:
+    #   - /dev/dri:/dev/dri
+    # group_add:
+    #   - "44"    # 'video' group GID  — run on host: getent group video
+    #   - "104"   # 'render' group GID — run on host: getent group render
+
+    # NVIDIA GPU (requires the NVIDIA Container Toolkit installed on the host):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
