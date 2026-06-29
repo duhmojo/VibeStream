@@ -2,18 +2,43 @@
 
 A self-hosted video streaming server for personal media libraries. Stream your MKV, MP4, and AVI files from anywhere with real-time FFmpeg transcoding, rich metadata from TMDB/iTunes/TVmaze, and simple PIN-based device authentication.
 
-## What It Does
+> **🎬 Your media. Your server. Your rules.**
+> A complete, self-hosted streaming stack that runs anywhere Docker does — no accounts, no cloud, no telemetry.
 
-VibeStream turns a directory of video files into a browsable, streamable media library accessible from any browser. Point it at your media folder, and it gives you:
+<p align="center">
+  🐳 <b>One-command deploy</b> &nbsp;•&nbsp; ⚡ <b>GPU-accelerated</b> &nbsp;•&nbsp; 📦 <b>Zero build step</b> &nbsp;•&nbsp; 🏠 <b>100% self-hosted</b>
+</p>
 
-- A library browser with poster art, metadata, and per-directory organization (Movies, Shows, Anime, etc.)
-- Adaptive transcoding — stream at native quality or downscale to 720p, 480p, 240p, or audio-only
-- Metadata scraping with three-tier fallback: TMDB, iTunes Search, TVmaze
-- Integrated downloaders for TMDB trailers, YouTube channels (via yt-dlp), and Archive.org
-- Watch history, resume positions, and continue-watching across devices
-- Full keyboard-driven navigation — usable entirely without a mouse
+## ✨ Features
 
-No accounts, no cloud dependencies, no build step. Server-rendered HTML with vanilla JS.
+#### 🎥 Streaming &amp; Playback
+- 🎞️ **Real-time transcoding** of MKV, MP4, AVI, and MOV with FFmpeg — no pre-conversion, ever
+- ⚡ **GPU acceleration** (Intel VA-API / QuickSync, AMD, and NVIDIA NVENC) with automatic software fallback
+- 📺 **Adaptive quality** on the fly: native → 720p → 480p → 240p → 144p → audio-only
+- 🔊 **Smart audio** — 5.1 sources downmixed to clear stereo so dialogue never gets lost
+- 💬 **On-the-fly subtitles** extracted to WebVTT straight from the source file
+- ⏯️ **Resume & continue-watching** with watch history synced across every device
+
+#### 🗂️ Library &amp; Metadata
+- 🖼️ **Gorgeous poster wall** with auto-detected Movies, Shows, and Anime libraries
+- 🧠 **Triple-source metadata** scraping — TMDB → iTunes → TVmaze fallback, posters and all
+- 🔎 **Instant search, sort, and season grouping** for libraries of any size
+- 🧑‍🤝‍🧑 **Actor tagging** with one-click "more from this actor" discovery
+
+#### ⬇️ Get More Content
+- 🎬 **Trailer & video downloaders** built in: TMDB trailers, YouTube channels (via `yt-dlp`), and Archive.org
+- 🧩 **Browser extension** to send downloadable videos straight into your library
+- 🤖 **Optional AI upscaling** through a remote GPU worker (Real-ESRGAN x4)
+
+#### 🔐 Access &amp; Security
+- 📟 **PIN-based device pairing** with a custom JWT implementation — grant or revoke per device
+- 🔒 **HTTPS out of the box** with an auto-generated self-signed certificate
+- ⌨️ **Fully keyboard-driven** — power-user fast, mouse entirely optional
+
+#### 🚀 Built for Self-Hosting
+- 🐳 **Deploy in one command** with Docker Compose
+- 📦 **No build step, no framework** — server-rendered HTML and vanilla JS
+- 🏠 **Truly yours** — no accounts, no cloud dependencies, no phoning home
 
 ## Quick Start
 
